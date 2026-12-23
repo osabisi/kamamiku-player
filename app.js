@@ -195,8 +195,12 @@ function renderEpisodes() {
       <button class="episode-main" type="button" data-play="${episode.id}" data-focus-key="play-${episode.id}" aria-label="${title}${action}">
         <span class="episode-play" aria-hidden="true">${icon(playable ? (playing ? "pause" : "play") : "video")}</span>
         <span class="episode-copy"><strong>${title}</strong><small>${episodeLabel(episode)} · ${episode.date.replaceAll("-", ".")}${media}</small></span>
-        <span class="status ${status}">${statusLabels[status]}</span>
       </button>
+      <span class="status ${status}">${statusLabels[status]}</span>
+      <a class="article-link episode-source" href="${escapeHtml(episode.article)}" target="_blank" rel="noopener noreferrer"
+        data-focus-key="article-${episode.id}" aria-label="オモコロで「${title}」を見る（新しいタブ）" title="この回をオモコロで見る（新しいタブ）">
+        <span class="omocoro-name">オモコロ</span>${icon("article")}
+      </a>
       <button class="icon-button episode-detail" type="button" data-detail="${episode.id}" data-focus-key="detail-${episode.id}" aria-label="${title}の詳細" title="エピソードの詳細">${icon("dots")}</button>
     </li>`;
   }).join("");
@@ -217,6 +221,8 @@ function renderHero() {
   $("hero-label").textContent = heading[0];
   $("hero-title").textContent = choice.episode.title;
   $("hero-meta").textContent = episodeLabel(choice.episode) + time;
+  $("hero-source").href = choice.episode.article;
+  $("hero-source").setAttribute("aria-label", `オモコロで「${choice.episode.title}」を見る（新しいタブ）`);
   $("hero-play").querySelector("span").textContent = heading[1];
   setIcon($("hero-play"), choice.kind === "playing" ? "pause" : "play");
 }
